@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <script defer th:src="@{/js/music.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+
+  <title>For Riyanka | A New Beginning</title>
+
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script defer th:src="@{/js/main.js}"></script>
+</head>
+
+<body class="finale-page">
+<!-- DEVOTIONAL BACKGROUND MUSIC -->
+
+<audio id="backgroundBhajan"
+       loop
+       preload="metadata">
+  <source th:src="@{/audio/new-year-bhajan.mp3}"
+          type="audio/mpeg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+
+  <button id="musicToggle"
+          class="music-control"
+          type="button"
+          aria-label="Play background bhajan"
+          aria-pressed="false">
+    <span id="musicIcon">♫</span>
+    <span id="musicLabel">Play Bhajan</span>
+  </button>
+
+  <button id="muteToggle"
+          class="music-mute"
+          type="button"
+          aria-label="Mute music"
+          aria-pressed="false">
+    <span id="muteIcon">◖</span>
+  </button>
+
+</div>
+
+<div class="cosmos" id="cosmos"></div>
+<div class="finale-vignette"></div>
+
+<main class="finale-container">
+
+  <section class="finale-opening">
+    <p class="finale-eyebrow">A NEW CHAPTER BEGINS</p>
+
+    <div class="finale-ornament">
+      <span></span>
+      <i>✧</i>
+      <span></span>
+    </div>
+
+    <p class="finale-intro-line">For someone who deserves</p>
+    <h1>Every Beautiful<br><span>Beginning.</span></h1>
+
+    <p class="finale-subtitle">
+      May the year ahead bring you closer to everything
+      your heart has been quietly wishing for.
+    </p>
+
+    <a href="#final-wish" class="finale-scroll-link">
+      <span>LET THE NEW YEAR BEGIN</span>
+      <i>↓</i>
+    </a>
+  </section>
+
+  <section class="finale-year-section" id="final-wish">
+
+    <div class="finale-halo"></div>
+
+    <p class="finale-year-caption">WITH LOVE, PRAYERS AND INFINITE HOPE</p>
+
+    <div class="finale-year">
+      <span>20</span><span>27</span>
+    </div>
+
+    <div class="finale-name-frame">
+      <span class="finale-sparkle sparkle-one">✦</span>
+      <span class="finale-sparkle sparkle-two">✧</span>
+      <span class="finale-sparkle sparkle-three">✦</span>
+
+      <p>THIS YEAR IS YOURS</p>
+      <h2>Riyanka</h2>
+      <div class="finale-name-line"></div>
+    </div>
+
+    <p class="finale-year-message">
+      A new year. New hopes. Infinite blessings.
+    </p>
+  </section>
+
+  <section class="finale-blessing">
+    <p class="finale-section-label">A PRAYER FOR YOUR JOURNEY</p>
+
+    <h2>May life be gentle with you.</h2>
+
+    <div class="finale-blessing-text">
+      <p>
+        May every morning find you healthier, happier
+        and stronger than the day before.
+      </p>
+
+      <p>
+        May your hard work turn into beautiful achievements,
+        your dreams find their way into reality,
+        and your heart always have reasons to smile.
+      </p>
+
+      <p>
+        May Shree Krishna guide your steps,
+        Lord Vishnu protect your path,
+        Mahadev give you strength,
+        and Hanuman Ji bless you with courage and devotion.
+      </p>
+
+      <p class="finale-highlight">
+        And whenever life feels uncertain,
+        may you always find a reason to believe
+        that something beautiful is still waiting ahead.
+      </p>
+    </div>
+  </section>
+
+  <section class="finale-personal-note">
+    <div class="finale-note-ornament">❦</div>
+
+    <p class="finale-section-label">ONE LAST THING</p>
+
+    <h2>Keep shining, Didibhai.</h2>
+
+    <p>
+      No matter how much the years change,
+      I hope you never lose the kindness,
+      strength and beautiful smile that make you who you are.
+    </p>
+
+    <p>
+      Thank you for being you.
+      I will always wish the very best for you.
+    </p>
+
+    <div class="finale-signature">
+      With endless good wishes,
+      <strong>Your Durjog <span>♥</span></strong>
+    </div>
+  </section>
+
+  <footer class="finale-footer">
+    <div class="finale-footer-star">✧</div>
+
+    <h2>Happy New Year, Riyanka!</h2>
+
+    <p>May 2027 be kind to you in every possible way.</p>
+
+    <div class="finale-footer-divider"></div>
+
+    <a th:href="@{/}" class="finale-home-link">
+      <span>↶</span> RETURN TO YOUR LITTLE UNIVERSE
+    </a>
+
+    <a th:href="@{/letter}" class="finale-letter-link">
+      Revisit your letter
+    </a>
+
+    <p class="finale-copyright">
+      MADE WITH LOVE, PRAYERS & A LITTLE MAGIC
+    </p>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <script defer th:src="@{/js/music.js}"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter From Your Brother | Riyanka</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body class="letter-page">
+<!-- DEVOTIONAL BACKGROUND MUSIC -->
+
+<audio id="backgroundBhajan"
+       loop
+       preload="metadata">
+    <source th:src="@{/audio/new-year-bhajan.mp3}"
+            type="audio/mpeg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+
+    <button id="musicToggle"
+            class="music-control"
+            type="button"
+            aria-label="Play background bhajan"
+            aria-pressed="false">
+        <span id="musicIcon">♫</span>
+        <span id="musicLabel">Play Bhajan</span>
+    </button>
+
+    <button id="muteToggle"
+            class="music-mute"
+            type="button"
+            aria-label="Mute music"
+            aria-pressed="false">
+        <span id="muteIcon">◖</span>
+    </button>
+
+</div>
+
+<div class="letter-stars"></div>
+
+<main class="letter-wrapper">
+
+    <p class="letter-eyebrow">A FEW WORDS FROM THE HEART</p>
+
+    <h1 class="letter-heading">
+        A Letter for<br>
+        <span>My Dear Didibhai</span>
+    </h1>
+
+    <div class="letter-decoration">✧ ♡ ✧</div>
+
+    <article class="letter-content">
+
+        <p class="letter-salutation">Dear Riyanka,</p>
+
+        <p>
+            Good morning, didibhai. ❤️
+        </p>
+
+        <p>
+            If I were sending you one of my usual morning messages,
+            I would probably begin by saying, "Have a beautiful day,
+            stay happy, stay blessed." But today, I wanted to write
+            something a little longer, something you could come back
+            to whenever you need a reminder of how much you mean to me.
+        </p>
+
+        <p>
+            Life has a beautiful way of bringing certain people into
+            our lives who slowly become family. And I genuinely feel
+            grateful that I got someone like you. You are not just
+            someone I wish well; you are someone whose happiness,
+            peace and well-being I sincerely pray for.
+        </p>
+
+        <p>
+            I may not always have the perfect words, and I may not
+            always know how to express everything, but one thing
+            will never change: I will always wish the very best for you.
+            Whenever I tell you to stay happy, stay healthy and stay
+            blessed, those are never just words. They are genuine
+            wishes coming straight from my heart.
+        </p>
+
+        <div class="letter-divider">✧</div>
+
+        <h2>My First Prayer: Your Health and Happiness</h2>
+
+        <p>
+            More than anything, I pray that you always remain healthy,
+            strong and peaceful. I hope every new morning brings you
+            renewed energy, every day gives you a reason to smile,
+            and every night lets you sleep with a heart free from
+            unnecessary worries.
+        </p>
+
+        <p>
+            Whenever life feels tiring, I hope you get the strength
+            to recover, the patience to move forward and the comfort
+            of knowing that better days are always possible.
+            May every concern turn into relief, every difficult phase
+            into a beautiful new beginning, and every prayer bring
+            you closer to the happiness you deserve.
+        </p>
+
+        <p>
+            And please, didibhai, take care of yourself. Your health,
+            your smile and your peace of mind matter. I want to see
+            you happy not just on special occasions, but on ordinary
+            mornings, random afternoons and all the little moments
+            in between.
+        </p>
+
+        <div class="letter-divider">✧</div>
+
+        <h2>May You Achieve Everything You Dream Of</h2>
+
+        <p>
+            I pray that this year opens doors you have been waiting
+            for. May your hard work bring beautiful results, your
+            efforts receive the recognition they deserve, and your
+            dreams slowly turn into things you can proudly call
+            your achievements.
+        </p>
+
+        <p>
+            May you find success in everything you genuinely work
+            towards. May you meet the right opportunities, make
+            decisions with confidence and never underestimate
+            your own capabilities.
+        </p>
+
+        <p>
+            There may be days when things do not go according to
+            plan. There may be moments when you feel exhausted or
+            question yourself. But I hope you never forget how
+            capable you are. Keep believing in yourself, keep
+            moving forward and never let a difficult chapter
+            convince you that your story cannot become beautiful.
+        </p>
+
+        <p>
+            I want to see you achieve things that make your eyes
+            shine with happiness. And whenever that happens,
+            I hope you know that someone somewhere will be
+            genuinely happy and proud of you.
+        </p>
+
+        <div class="letter-divider">✧</div>
+
+        <h2>May God Always Walk Beside You</h2>
+
+        <p>
+            I know how much your faith means to you, and that is
+            why my prayers for you always include the divine.
+            May Shree Krishna fill your heart with love, joy and
+            inner peace. May Lord Vishnu protect you and bring
+            stability, prosperity and abundance into your life.
+        </p>
+
+        <p>
+            May Mahadev give you courage when life tests you,
+            calmness when your mind feels restless, and strength
+            when the road ahead seems difficult.
+        </p>
+
+        <p>
+            And may Hanuman Ji bless you with good health,
+            fearlessness, determination and the strength to
+            overcome every obstacle.
+        </p>
+
+        <p>
+            Whenever I pray for you, I hope these blessings
+            surround you. May you always be protected, guided
+            and loved by the divine.
+        </p>
+
+        <div class="letter-mantra">
+            <p>
+                जो यह पढ़ै हनुमान चालीसा।<br>
+                होय सिद्धि साखी गौरीसा॥
+            </p>
+            <span>
+                    May devotion bring strength, faith bring hope,
+                    and every sincere prayer bring peace.
+                </span>
+        </div>
+
+        <div class="letter-divider">✧</div>
+
+        <h2>And One Little Promise From Your Brother</h2>
+
+        <p>
+            I cannot promise that every day will be perfect.
+            Nobody can. But I can tell you that I will always
+            wish to see you doing well, smiling freely and
+            becoming everything you aspire to be.
+        </p>
+
+        <p>
+            Keep sharing your happiness, keep celebrating your
+            little victories, keep chasing your dreams and never
+            feel that you have to be strong every single moment.
+            You deserve kindness, care, rest and all the beautiful
+            things life has to offer.
+        </p>
+
+        <p>
+            And whenever I send you a simple "Good morning,
+            didibhai" or remind you to stay happy, stay healthy
+            and stay blessed, remember that there is a genuine
+            prayer behind those words.
+        </p>
+
+        <p>
+            I hope the coming year gives you countless reasons
+            to smile, wonderful memories to cherish, success
+            to celebrate and good news that makes your heart
+            feel lighter.
+        </p>
+
+        <p>
+            May you never lose that spark in you. May your
+            smile remain bright, your heart remain kind,
+            your faith remain strong and your future become
+            even more beautiful than you imagine.
+        </p>
+
+        <div class="letter-divider">✧</div>
+
+        <p class="letter-final-wish">
+            Stay happy. Stay healthy.<br>
+            Stay successful. Stay blessed.<br>
+            Always and forever. ❤️
+        </p>
+
+        <p class="letter-closing">
+            With endless love, countless prayers<br>
+            and all the good wishes in the world,
+        </p>
+
+        <p class="letter-signature">
+            Your Durjog ❤️
+        </p>
+
+    </article>
+
+    <div class="letter-new-year">
+        <span>WELCOME, 2027</span>
+        <h2>May This Be Your Most Beautiful Year Yet.</h2>
+        <p>Happy New Year, Riyanka!</p>
+    </div>
+
+    <a th:href="@{/}" class="gold-button letter-home-button">
+        Back to Your Universe of Blessings
+    </a>
+
+    <p class="letter-footer">
+        MADE WITH LOVE, FAITH AND A BROTHER'S PRAYERS
+    </p>
+
+    <div class="finale-invitation">
+        <p>AND ONE LAST WISH...</p>
+        <h2>Let's welcome the year with a smile.</h2>
+        <p>A little celebration is waiting for you.</p>
+        <a th:href="@{/finale}" class="gold-button">
+            Step Into 2027 <span>✧</span>
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

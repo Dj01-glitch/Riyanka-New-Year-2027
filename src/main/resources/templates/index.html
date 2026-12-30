@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <script defer th:src="@{/js/music.js}"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+          rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Year of Blessings | For Riyanka</title>
+
+    <meta name="description"
+          content="A heartfelt New Year blessing experience created by Durjog for Riyanka.">
+
+    <!-- External CSS and JavaScript -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/main.js}"></script>
+
+    <!-- Corrected Introduction Layout -->
+    <style>
+        /* =====================================
+           INTRODUCTION SCREEN
+           ===================================== */
+
+        #introScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 24px 18px;
+        }
+
+        #introScreen .intro-stars,
+        #introScreen .portal-glow {
+            pointer-events: none;
+        }
+
+        #introScreen .intro-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            padding: 20px 0;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        #introScreen .intro-eyebrow {
+            margin: 0 0 18px;
+        }
+
+        #introScreen .intro-heading {
+            margin: 0;
+            line-height: 1.05;
+        }
+
+        #introScreen .intro-description {
+            max-width: 490px;
+            margin: 18px auto 10px;
+            line-height: 1.8;
+        }
+
+        #introScreen .intro-recipient {
+            margin: 10px 0 22px;
+        }
+
+        /* =====================================
+           FOUR DEITY PORTRAITS
+           ===================================== */
+
+        #introScreen .divine-procession {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 18px;
+            align-items: start;
+            width: 100%;
+            max-width: 680px;
+            margin: 24px auto;
+        }
+
+        #introScreen .divine-figure {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        #introScreen .divine-image-wrap {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 220px;
+            aspect-ratio: auto;
+            overflow: hidden;
+            box-sizing: border-box;
+            border-radius: 100px 100px 18px 18px;
+            border: 1px solid rgba(226, 194, 135, 0.55);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        #introScreen .divine-image-wrap img {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        #introScreen .divine-figure > span {
+            display: block;
+            margin-top: 12px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            line-height: 1.5;
+            text-align: center;
+            white-space: normal;
+        }
+
+        /* =====================================
+           INTRODUCTION BUTTONS
+           ===================================== */
+
+        #introScreen .intro-blessing {
+            margin: 24px 0 20px;
+        }
+
+        #introScreen .enter-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #introScreen .skip-intro {
+            display: block;
+            margin: 12px auto 0;
+        }
+
+        /* =====================================
+           INTRODUCTION TRANSITION
+           ===================================== */
+
+        #introScreen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        #mainExperience {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        #mainExperience.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVENESS
+           ===================================== */
+
+        @media (max-width: 600px) {
+
+            #introScreen {
+                align-items: flex-start;
+                padding: 24px 14px;
+            }
+
+            #introScreen .intro-content {
+                padding: 22px 0;
+            }
+
+            #introScreen .divine-procession {
+                grid-template-columns: repeat(2, minmax(0, 130px)) !important;
+                justify-content: center;
+                gap: 20px;
+                max-width: 300px;
+            }
+
+            #introScreen .divine-image-wrap {
+                height: 175px;
+                border-radius: 65px 65px 14px 14px;
+            }
+
+            #introScreen .divine-figure > span {
+                font-size: 9px;
+            }
+
+            #introScreen .intro-description {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-height: 700px) and (min-width: 601px) {
+
+            #introScreen {
+                align-items: flex-start;
+            }
+
+            #introScreen .intro-content {
+                padding: 12px 0;
+            }
+
+            #introScreen .divine-image-wrap {
+                height: 165px;
+            }
+
+            #introScreen .intro-recipient {
+                margin: 7px 0 14px;
+            }
+
+            #introScreen .divine-procession {
+                margin: 14px auto;
+            }
+
+            #introScreen .intro-blessing {
+                margin: 14px 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- DEVOTIONAL BACKGROUND MUSIC -->
+
+<audio id="backgroundBhajan"
+       loop
+       preload="metadata">
+    <source th:src="@{/audio/new-year-bhajan.mp3}"
+            type="audio/mpeg">
+</audio>
+
+<div class="music-player" id="musicPlayer">
+
+    <button id="musicToggle"
+            class="music-control"
+            type="button"
+            aria-label="Play background bhajan"
+            aria-pressed="false">
+        <span id="musicIcon">♫</span>
+        <span id="musicLabel">Play Bhajan</span>
+    </button>
+
+    <button id="muteToggle"
+            class="music-mute"
+            type="button"
+            aria-label="Mute music"
+            aria-pressed="false">
+        <span id="muteIcon">◖</span>
+    </button>
+
+</div>
+
+<!-- =====================================
+     CELESTIAL BACKGROUND
+     ===================================== -->
+
+<div class="cosmos" id="cosmos"></div>
+<div class="ambient-glow"></div>
+
+
+<!-- =====================================
+     INTRODUCTION SCREEN
+     ===================================== -->
+
+
+<section id="introScreen" class="intro-screen">
+
+    <div class="intro-stars"></div>
+    <div class="intro-celestial-glow"></div>
+
+    <div class="welcome-content">
+
+        <p class="welcome-eyebrow">
+            A LITTLE UNIVERSE, MADE WITH LOVE
+        </p>
+
+        <div class="welcome-ornament">
+            <span></span>
+            <i>✧</i>
+            <span></span>
+        </div>
+
+        <p class="welcome-pretitle">
+            This New Year, a little something awaits...
+        </p>
+
+        <h1 class="welcome-title">
+            For <span>Riyanka</span>
+        </h1>
+
+        <div class="welcome-divider"></div>
+
+        <p class="welcome-message">
+            Some people make life a little brighter simply by being in it.
+            This little universe of prayers, blessings and wishes
+            was made especially for you.
+        </p>
+
+        <p class="welcome-signature">
+            With love, from your Durjog
+            <span>♥</span>
+        </p>
+
+        <button id="enterButton" class="enter-button">
+            Enter Your Little Universe
+            <span>✧</span>
+        </button>
+
+        <button id="skipIntro" class="skip-intro">
+            Skip the introduction
+        </button>
+
+    </div>
+
+    <div class="welcome-bottom-note">
+        MAY YOUR 2027 BEGIN WITH LIGHT
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     MAIN NEW YEAR EXPERIENCE
+     ===================================== -->
+
+<main id="mainExperience" class="main-experience">
+
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            ✧ A YEAR OF BLESSINGS
+        </div>
+
+        <div class="brand-year">
+            2027
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         HERO SECTION
+         ================================= -->
+
+    <section class="hero section-reveal">
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                WITH DIVINE GRACE AND BLESSINGS
+            </p>
+
+            <div class="hero-om">
+                ॐ
+            </div>
+
+            <h1>
+                May 2027 Be<br>
+                Your Most Beautiful Chapter.
+            </h1>
+
+            <p class="hero-subtitle">
+                Dear Riyanka, may every sunrise bring you hope,
+                every challenge make you stronger, and every
+                moment remind you how deeply you are loved.
+            </p>
+
+
+            <!-- NEW YEAR COUNTDOWN -->
+
+            <div class="countdown-container">
+
+                <p>
+                    COUNTING DOWN TO A NEW BEGINNING
+                </p>
+
+                <div class="countdown" id="countdown">
+
+                    <div>
+                        <strong id="days">00</strong>
+                        <span>DAYS</span>
+                    </div>
+
+                    <div>
+                        <strong id="hours">00</strong>
+                        <span>HOURS</span>
+                    </div>
+
+                    <div>
+                        <strong id="minutes">00</strong>
+                        <span>MINUTES</span>
+                    </div>
+
+                    <div>
+                        <strong id="seconds">00</strong>
+                        <span>SECONDS</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="#divineBlessings" class="gold-button">
+                Discover Your Blessings ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOUR DIVINE BLESSINGS
+         ================================= -->
+
+    <section class="blessings-section" id="divineBlessings">
+
+
+        <div class="section-heading section-reveal">
+
+            <p class="eyebrow">
+                A PRAYER FOR YOUR JOURNEY AHEAD
+            </p>
+
+            <h2>
+                Four Divine Blessings.<br>
+                Endless Reasons to Smile.
+            </h2>
+
+            <p>
+                May the grace of the divine guide your steps
+                and illuminate every path you take.
+            </p>
+
+        </div>
+
+
+        <div class="deity-grid">
+
+
+            <!-- =================================
+                 SHREE KRISHNA
+                 ================================= -->
+
+            <article class="deity-card krishna section-reveal">
+
+                <div class="deity-image">
+
+                    <img src="/images/krishna.jpg"
+                         alt="Shree Krishna"
+                         onerror="this.style.display='none'">
+
+                    <div class="image-overlay"></div>
+
+                    <span class="deity-symbol">🪶</span>
+
+                </div>
+
+
+                <div class="deity-content">
+
+                    <p class="deity-label">
+                        THE BLESSING OF LOVE
+                    </p>
+
+                    <h3>
+                        Shree Krishna
+                    </h3>
+
+                    <div class="mantra">
+                        कृष्णाय वासुदेवाय हरये परमात्मने ।
+                        प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥
+                    </div>
+
+                    <p class="translation">
+                        Salutations to Govinda, the Supreme Lord,
+                        who removes the suffering of those who
+                        surrender to Him.
+                    </p>
+
+                    <div class="blessing-divider"></div>
+
+                    <p class="blessing-title">
+                        May your life be filled with
+                    </p>
+
+                    <p class="blessing-text">
+                        Love, happiness, beautiful relationships,
+                        inner peace and countless reasons to smile.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================
+                 SHREE VISHNU
+                 ================================= -->
+
+            <article class="deity-card vishnu section-reveal">
+
+                <div class="deity-image">
+
+                    <img src="/images/vishnu.jpg"
+                         alt="Lord Vishnu"
+                         onerror="this.style.display='none'">
+
+                    <div class="image-overlay"></div>
+
+                    <span class="deity-symbol">🪷</span>
+
+                </div>
+
+
+                <div class="deity-content">
+
+                    <p class="deity-label">
+                        THE BLESSING OF PROTECTION
+                    </p>
+
+                    <h3>
+                        Lord Vishnu
+                    </h3>
+
+                    <div class="mantra">
+                        शान्ताकारं भुजगशयनं पद्मनाभं सुरेशम् ।
+                        विश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम् ॥
+                    </div>
+
+                    <p class="translation">
+                        Salutations to the peaceful Lord Vishnu,
+                        the sustainer and foundation of the universe.
+                    </p>
+
+                    <div class="blessing-divider"></div>
+
+                    <p class="blessing-title">
+                        May your life be filled with
+                    </p>
+
+                    <p class="blessing-text">
+                        Abundance, stability, prosperity,
+                        divine protection and peace in everything
+                        you pursue.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================
+                 MAHADEV
+                 ================================= -->
+
+            <article class="deity-card mahadev section-reveal">
+
+                <div class="deity-image">
+
+                    <img src="/images/mahadev.jpg"
+                         alt="Lord Mahadev"
+                         onerror="this.style.display='none'">
+
+                    <div class="image-overlay"></div>
+
+                    <span class="deity-symbol">🔱</span>
+
+                </div>
+
+
+                <div class="deity-content">
+
+                    <p class="deity-label">
+                        THE BLESSING OF STRENGTH
+                    </p>
+
+                    <h3>
+                        Mahadev
+                    </h3>
+
+                    <div class="mantra">
+                        कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम् ।
+                        सदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि ॥
+                    </div>
+
+                    <p class="translation">
+                        I bow to Lord Shiva, the embodiment of
+                        compassion and the eternal essence of existence.
+                    </p>
+
+                    <div class="blessing-divider"></div>
+
+                    <p class="blessing-title">
+                        May your life be filled with
+                    </p>
+
+                    <p class="blessing-text">
+                        Courage through difficulties, wisdom in
+                        decisions, tranquillity in your heart
+                        and strength in every new beginning.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================
+                 HANUMAN JI
+                 ================================= -->
+
+            <article class="deity-card hanuman section-reveal">
+
+                <div class="deity-image">
+
+                    <img src="/images/hanuman.jpg"
+                         alt="Lord Hanuman"
+                         onerror="this.style.display='none'">
+
+                    <div class="image-overlay"></div>
+
+                    <span class="deity-symbol">🚩</span>
+
+                </div>
+
+
+                <div class="deity-content">
+
+                    <p class="deity-label">
+                        THE BLESSING OF DEVOTION
+                    </p>
+
+                    <h3>
+                        Hanuman Ji
+                    </h3>
+
+                    <div class="mantra">
+                        मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।
+                        वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥
+                    </div>
+
+                    <p class="translation">
+                        I seek refuge in Hanuman, swift as the wind,
+                        wise, powerful and eternally devoted to Lord Rama.
+                    </p>
+
+                    <div class="blessing-divider"></div>
+
+                    <p class="blessing-title">
+                        May your life be filled with
+                    </p>
+
+                    <p class="blessing-text">
+                        Good health, fearlessness, determination,
+                        resilience and unwavering faith.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PERSONAL MESSAGE
+         ================================= -->
+
+    <section class="closing-section section-reveal">
+
+        <div class="closing-glow"></div>
+
+        <p class="eyebrow">
+            A LITTLE PRAYER FROM YOUR BROTHER
+        </p>
+
+        <h2>
+            May You Always Be<br>
+            Surrounded by Light.
+        </h2>
+
+        <p class="closing-message">
+            May you never run out of reasons to smile.
+            May your dreams find their way into reality.
+            May every difficult day eventually lead you
+            towards something beautiful.
+        </p>
+
+        <p class="closing-message bengali-touch">
+            And wherever life takes you, may you always
+            walk with faith, strength and divine blessings.
+        </p>
+
+
+        <div class="closing-signature">
+
+            With endless love and prayers,
+
+            <strong>
+                Your Durjog ❤️
+            </strong>
+
+        </div>
+
+
+        <h3 class="final-greeting">
+            Happy New Year 2027, Riyanka!
+        </h3>
+
+        <p class="final-caption">
+            A new year. New hopes. Infinite blessings.
+        </p>
+
+        <p></p>
+
+        <div class="letter-invitation">
+            <p class="letter-invitation-label">A LITTLE SOMETHING MORE</p>
+
+            <h3>Some Words I Wanted You to Read.</h3>
+
+            <p></p>
+
+            <p>
+                Beyond these prayers, there are a few things
+                I wanted to tell you personally.
+            </p>
+
+            <p></p>
+
+            <a th:href="@{/letter}" class="gold-button">
+                Read Your Letter
+                <span>→</span>
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER
+         ================================= -->
+
+    <footer class="site-footer">
+
+        MADE WITH LOVE, FAITH AND A BROTHER'S PRAYERS
+
+        <br>
+
+        <span>
+            © 2027 · A SPECIAL GIFT FOR RIYANKA
+        </span>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
